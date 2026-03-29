@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f0f0f">
+<title>RADcom</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka+One&family=Nunito:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+
+:root {
+  --bg:#0f0f0f; --surface:#1a1a1a; --surface2:#242424; --border:#2e2e2e;
+  --text:#f0f0f0; --text2:#888; --accent:#4ade80; --accent-dim:#14532d;
+  --red:#f87171; --amber:#fbbf24;
+  --btn-r:12px; --card-r:18px;
+  --font-ui:-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-display:-apple-system,BlinkMacSystemFont,sans-serif;
+  --border-w:1px solid var(--border);
+}
+body.rad {
+  --bg:#0d1f0a; --surface:#ffffff; --surface2:#f0ffe8; --border:#2d8a00;
+  --text:#0d1f0a; --text2:#3a6e1a; --accent:#ff6600; --accent-dim:#8b2500;
+  --red:#ff1a44; --amber:#ffe000;
+  --btn-r:999px; --card-r:20px;
+  --font-ui:'Nunito',sans-serif; --font-display:'Bangers',cursive;
+  --border-w:3px solid var(--border);
+}
+body {
+  background:var(--bg); color:var(--text); font-family:var(--font-ui);
+  min-height:100dvh; display:flex; flex-direction:column; align-items:center;
+  padding:0 0 3rem; user-select:none; -webkit-user-select:none;
+  transition:background 0.35s,color 0.35s; overflow-x:hidden; position:relative;
+}
+
+/* ── RAD BG ── */
+.rad-bg { display:none; position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+body.rad .rad-bg { display:block; }
+.rad-stripe {
+  position:absolute; top:0; left:0; right:0; height:24px; background:#ff6600;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H400 V15 Q388 24 376 15 Q364 6 352 17 Q340 26 328 15 Q316 5 304 18 Q292 28 280 15 Q268 3 256 17 Q244 27 232 15 Q220 4 208 18 Q196 28 184 15 Q172 3 160 17 Q148 27 136 15 Q124 4 112 18 Q100 28 88 15 Q76 3 64 17 Q52 27 40 15 Q28 4 16 17 Q8 24 0 17 Z' fill='black'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H400 V15 Q388 24 376 15 Q364 6 352 17 Q340 26 328 15 Q316 5 304 18 Q292 28 280 15 Q268 3 256 17 Q244 27 232 15 Q220 4 208 18 Q196 28 184 15 Q172 3 160 17 Q148 27 136 15 Q124 4 112 18 Q100 28 88 15 Q76 3 64 17 Q52 27 40 15 Q28 4 16 17 Q8 24 0 17 Z' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-size:100% 100%; mask-size:100% 100%;
+}
+.blob { position:absolute; border-radius:50% 40% 60% 30%/30% 60% 40% 70%; animation:blobFloat 9s ease-in-out infinite; opacity:0.13; }
+.blob:nth-child(2){width:220px;height:200px;background:#4cbb17;top:3%;left:-6%;}
+.blob:nth-child(3){width:160px;height:150px;background:#ff6600;top:12%;right:-4%;animation-delay:2.5s;border-radius:40% 60% 30% 70%/60% 30% 70% 40%;}
+.blob:nth-child(4){width:190px;height:175px;background:#9b59b6;bottom:18%;left:-5%;animation-delay:4s;}
+.blob:nth-child(5){width:130px;height:140px;background:#4cbb17;bottom:4%;right:-3%;animation-delay:1.5s;}
+.blob:nth-child(6){width:80px;height:72px;background:#ffe000;top:42%;right:4%;animation-delay:3.5s;}
+.blob:nth-child(7){width:65px;height:60px;background:#ff6600;top:65%;left:3%;animation-delay:5s;}
+@keyframes blobFloat{0%,100%{transform:translateY(0) rotate(0) scale(1);}33%{transform:translateY(-18px) rotate(6deg) scale(1.06);}66%{transform:translateY(12px) rotate(-4deg) scale(0.96);}}
+.rad-deco span{position:absolute;font-size:18px;opacity:0.22;animation:starSpin 4s ease-in-out infinite;}
+.rad-deco .g{color:#4cbb17;}.rad-deco .o{color:#ff6600;}.rad-deco .y{color:#ffe000;}.rad-deco .p{color:#9b59b6;}
+@keyframes starSpin{0%,100%{opacity:0.18;transform:scale(1) rotate(0);}50%{opacity:0.38;transform:scale(1.4) rotate(25deg);}}
+
+/* ── HEADER ── */
+header { width:100%; max-width:440px; padding:1.5rem 1.25rem 0.5rem; display:flex; flex-direction:column; align-items:center; position:relative; z-index:2; }
+body.rad header { padding-top:2.4rem; }
+.theme-btn { position:absolute; right:0.75rem; top:1.5rem; background:var(--surface2); border:var(--border-w); border-radius:999px; padding:6px 12px; font-size:11px; font-weight:700; color:var(--text2); cursor:pointer; display:flex; align-items:center; gap:4px; transition:all 0.25s; white-space:nowrap; }
+.theme-btn:hover{border-color:var(--accent);color:var(--accent);}
+body.rad .theme-btn{background:#9b59b6;border-color:#6c3483;color:#fff;font-family:'Fredoka One',cursive;box-shadow:3px 3px 0 #6c3483;}
+.company-mark{display:flex;align-items:center;gap:7px;margin-bottom:4px;}
+.radico-logo{width:26px;height:26px;flex-shrink:0;transition:filter 0.4s;}
+body.rad .radico-logo{filter:drop-shadow(0 0 5px #ff6600) drop-shadow(0 0 12px rgba(255,102,0,.4));}
+.company-name{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text2);font-weight:700;}
+body.rad .company-name{font-family:'Fredoka One',cursive;font-size:13px;letter-spacing:0.08em;color:#3a6e1a;text-transform:none;}
+.app-title{font-size:48px;font-weight:900;letter-spacing:-0.03em;color:var(--text);line-height:1;font-family:var(--font-display);transition:all 0.35s;}
+body.rad .app-title{font-family:'Bangers',cursive;font-size:72px;letter-spacing:0.06em;color:#ff6600;line-height:0.88;text-shadow:4px 4px 0 #8b2500,-1px -1px 0 #cc4400;-webkit-text-stroke:1.5px #8b2500;}
+.version-badge{font-size:10px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--text2);background:var(--surface2);border:var(--border-w);border-radius:999px;padding:3px 12px;margin-top:5px;display:inline-block;transition:all 0.35s;}
+body.rad .version-badge{background:#ffe000;color:#0d1f0a;border-color:#b8a000;font-family:'Fredoka One',cursive;font-size:12px;transform:rotate(-2.5deg);box-shadow:2px 2px 0 #b8a000;}
+.status-bar{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:0.6rem;flex-wrap:wrap;}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--text2);flex-shrink:0;transition:background .3s;}
+.status-dot.connected{background:#4ade80;box-shadow:0 0 8px #4ade80;}
+body.rad .status-dot.connected{background:#4cbb17;box-shadow:0 0 12px #4cbb17,0 0 24px rgba(76,187,23,.4);}
+.status-dot.busy{background:var(--amber);animation:pulse 1s infinite;}
+.status-dot.error{background:var(--red);}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.status-label{font-size:13px;color:var(--text2);}
+body.rad .status-label{font-family:'Fredoka One',cursive;font-size:15px;color:#3a6e1a;}
+.call-timer{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums;display:none;font-family:'Share Tech Mono',monospace;}
+body.rad .call-timer{font-family:'Bangers',cursive;font-size:16px;color:#ff6600;}
+.call-timer.show{display:inline;}
+.sig-bars{display:flex;align-items:flex-end;gap:2px;height:14px;}
+.sbar{width:3px;background:var(--text2);border-radius:1px;opacity:.3;transition:opacity .4s,background .4s;}
+.sbar.on{opacity:1;}
+.sbar:nth-child(1){height:4px}.sbar:nth-child(2){height:8px}.sbar:nth-child(3){height:12px}
+.sig-bars.good .sbar{background:#4ade80;}
+body.rad .sig-bars.good .sbar{background:#4cbb17;}
+.sig-bars.ok .sbar:not(:nth-child(3)){background:var(--amber);opacity:1;}
+.sig-bars.poor .sbar:nth-child(1){background:var(--red);opacity:1;}
+.partner-mood{display:none;font-size:13px;color:var(--text2);align-items:center;gap:5px;margin-top:4px;}
+.partner-mood.show{display:flex;}
+body.rad .partner-mood{font-family:'Fredoka One',cursive;font-size:14px;color:#3a6e1a;}
+.dnd-indicator{display:none;font-size:11px;font-weight:700;color:var(--red);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;}
+.dnd-indicator.show{display:block;}
+
+/* ── MAIN ── */
+main{width:100%;max-width:440px;padding:.75rem 1.25rem;display:flex;flex-direction:column;gap:.9rem;position:relative;z-index:2;}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:var(--border-w);border-radius:var(--card-r);padding:1.1rem 1.2rem;transition:background .35s,border .35s,box-shadow .35s;}
+body.rad .card{box-shadow:5px 5px 0 #2d8a00;}
+.card-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:7px;font-weight:700;}
+body.rad .card-label{font-family:'Fredoka One',cursive;font-size:13px;letter-spacing:.04em;color:#3a6e1a;text-transform:none;}
+
+/* room code */
+.room-code-row{display:flex;align-items:center;gap:10px;}
+.room-display{flex:1;font-size:28px;font-weight:700;letter-spacing:.2em;color:var(--text);font-variant-numeric:tabular-nums;}
+body.rad .room-display{font-family:'Share Tech Mono',monospace;font-size:26px;color:#4cbb17;background:#0a1f06;border:2px solid #2d5a1a;border-radius:8px;padding:6px 10px;text-shadow:0 0 8px rgba(76,187,23,.7);box-shadow:inset 0 2px 6px rgba(0,0,0,.5);}
+.saved-badge{display:none;font-size:10px;background:#166534;color:#4ade80;padding:2px 8px;border-radius:999px;font-weight:700;white-space:nowrap;align-items:center;gap:4px;margin-top:4px;}
+.saved-badge.show{display:flex;}
+body.rad .saved-badge{background:#0a3d06;color:#4cbb17;border:1px solid #2d8a00;}
+
+/* buttons */
+.btn{border:var(--border-w);border-radius:var(--btn-r);padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.btn:disabled{opacity:.3;cursor:not-allowed;transform:none!important;box-shadow:none!important;}
+.btn-ghost{background:var(--surface2);border-color:var(--border);color:var(--text2);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+body.rad .btn-ghost{background:#e8ffe0;border-color:#4cbb17;color:#2d8a00;font-family:'Fredoka One',cursive;font-size:14px;box-shadow:2px 2px 0 #4cbb17;}
+body.rad .btn-ghost:not(:disabled):active{transform:translate(2px,2px);box-shadow:0 0 0 #4cbb17;}
+.btn-orange{background:#7c2d00;border-color:#ff6600;color:#ff6600;}
+body.rad .btn-orange{background:#ff6600;border-color:#8b2500;color:#fff;font-family:'Fredoka One',cursive;font-size:15px;box-shadow:4px 4px 0 #8b2500;}
+body.rad .btn-orange:not(:disabled):active{transform:translate(3px,3px);box-shadow:1px 1px 0 #8b2500;}
+.btn-green{background:#052e16;border-color:#4ade80;color:#4ade80;}
+body.rad .btn-green{background:#4cbb17;border-color:#2d8a00;color:#fff;font-family:'Fredoka One',cursive;font-size:15px;box-shadow:4px 4px 0 #2d8a00;}
+body.rad .btn-green:not(:disabled):active{transform:translate(3px,3px);box-shadow:1px 1px 0 #2d8a00;}
+.btn-purple{background:#2d1a4a;border-color:#a78bfa;color:#a78bfa;}
+body.rad .btn-purple{background:#9b59b6;border-color:#6c3483;color:#fff;font-family:'Fredoka One',cursive;font-size:14px;box-shadow:3px 3px 0 #6c3483;}
+body.rad .btn-purple:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 #6c3483;}
+.btn-yellow{background:#422006;border-color:#fbbf24;color:#fbbf24;}
+body.rad .btn-yellow{background:#ffe000;border-color:#b8a000;color:#0d1f0a;font-family:'Fredoka One',cursive;font-weight:800;box-shadow:3px 3px 0 #b8a000;}
+body.rad .btn-yellow:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 #b8a000;}
+.btn-red{background:#450a0a;border-color:#f87171;color:#f87171;}
+body.rad .btn-red{background:#e11d48;border-color:#9f1239;color:#fff;font-family:'Fredoka One',cursive;box-shadow:3px 3px 0 #9f1239;}
+body.rad .btn-red:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 #9f1239;}
+
+.connect-row{display:flex;gap:8px;margin-top:10px;}
+.room-input{flex:1;background:var(--surface2);border:var(--border-w);border-radius:var(--btn-r);color:var(--text);font-size:17px;font-weight:700;padding:10px 14px;outline:none;text-align:center;letter-spacing:.14em;transition:border-color .2s;min-width:0;}
+.room-input::placeholder{color:var(--text2);letter-spacing:0;font-weight:400;}
+.room-input:focus{border-color:var(--accent);}
+body.rad .room-input{font-family:'Share Tech Mono',monospace;font-size:18px;color:#4cbb17;background:#0a1f06;border-color:#2d8a00;text-shadow:0 0 6px rgba(76,187,23,.5);}
+body.rad .room-input::placeholder{color:#2d5a1a;font-family:'Fredoka One',cursive;font-size:14px;}
+body.rad .room-input:focus{border-color:#4cbb17;box-shadow:0 0 10px rgba(76,187,23,.3);}
+.peer-status{font-size:12px;color:var(--text2);margin-top:7px;text-align:center;min-height:18px;}
+body.rad .peer-status{font-family:'Fredoka One',cursive;font-size:14px;color:#3a6e1a;}
+.peer-status.active{color:#4ade80;}
+body.rad .peer-status.active{color:#4cbb17;}
+.reconnect-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px;flex-wrap:wrap;}
+
+/* mood */
+.mood-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.mood-btn{background:var(--surface2);border:var(--border-w);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;transition:all .15s;white-space:nowrap;color:var(--text2);}
+.mood-btn.active{background:var(--accent-dim);border-color:var(--accent);color:var(--text);}
+body.rad .mood-btn{background:#e8ffe0;border-color:#4cbb17;color:#2d8a00;font-family:'Fredoka One',cursive;}
+body.rad .mood-btn.active{background:#4cbb17;color:#fff;border-color:#2d8a00;box-shadow:2px 2px 0 #2d8a00;}
+
+/* ═══════════════════════════════════
+   RADIO SECTION
+═══════════════════════════════════ */
+.radio-section{display:flex;flex-direction:column;align-items:center;gap:.6rem;}
+
+/* swap button */
+.radio-swap-bar{display:flex;align-items:center;gap:10px;}
+.swap-btn{background:var(--surface2);border:var(--border-w);border-radius:999px;padding:6px 16px;font-size:12px;font-weight:700;color:var(--text2);cursor:pointer;transition:all .2s;}
+.swap-btn:hover{border-color:var(--accent);color:var(--accent);}
+.swap-btn.active-radio{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);}
+body.rad .swap-btn{font-family:'Fredoka One',cursive;font-size:13px;background:#e8ffe0;border-color:#4cbb17;color:#2d8a00;box-shadow:2px 2px 0 #4cbb17;}
+body.rad .swap-btn.active-radio{background:#4cbb17;color:#fff;border-color:#2d8a00;box-shadow:3px 3px 0 #2d8a00;}
+
+/* SVG radios */
+.radio-wrap{width:100%;display:flex;justify-content:center;position:relative;}
+.radio-svg{display:none;touch-action:none;}
+.radio-svg.active{display:block;}
+
+/* Interactive SVG element states */
+.rad-knob{cursor:pointer;transition:filter .15s;}
+.rad-knob:hover{filter:brightness(1.3);}
+.rad-btn-el{cursor:pointer;transition:transform .1s,filter .1s;}
+.rad-btn-el:hover{filter:brightness(1.2);}
+.rad-btn-el:active,.rad-btn-el.pressed{transform:scale(0.93);filter:brightness(0.8);}
+.rad-ptt-el{cursor:pointer;}
+
+/* ptt hint */
+.ptt-hint{font-size:13px;color:var(--text2);text-align:center;padding:0 .75rem;}
+body.rad .ptt-hint{font-family:'Fredoka One',cursive;font-size:15px;color:#3a6e1a;}
+
+/* vol meter */
+.vol-meter{display:flex;gap:3px;align-items:flex-end;height:26px;opacity:0;transition:opacity .2s;}
+.vol-meter.active{opacity:1;}
+.vol-bar{width:6px;background:var(--accent);border-radius:3px;min-height:3px;transition:height .06s;}
+body.rad .vol-bar{background:#4cbb17;border-radius:0;transform:skewX(-8deg);}
+
+/* ── NOTEPAD ── */
+.notepad-tabs{display:flex;gap:6px;margin-bottom:10px;}
+.ntab{flex:1;background:var(--surface2);border:var(--border-w);border-radius:var(--btn-r);padding:7px 0;font-size:12px;font-weight:700;cursor:pointer;text-align:center;color:var(--text2);transition:all .18s;}
+.ntab.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);}
+body.rad .ntab{background:#e8ffe0;border-color:#4cbb17;color:#2d8a00;font-family:'Fredoka One',cursive;font-size:13px;}
+body.rad .ntab.active{background:#4cbb17;border-color:#2d8a00;color:#fff;box-shadow:2px 2px 0 #2d8a00;}
+.note-freeform{width:100%;min-height:100px;background:var(--surface2);border:var(--border-w);border-radius:var(--btn-r);color:var(--text);font-size:14px;padding:10px 12px;outline:none;resize:none;font-family:var(--font-ui);line-height:1.55;user-select:text;-webkit-user-select:text;}
+.note-freeform:focus{border-color:var(--accent);}
+body.rad .note-freeform{background:#f0ffe8;border-color:#4cbb17;color:#0d1f0a;font-family:'Nunito',sans-serif;}
+.check-add-row{display:flex;gap:7px;margin-bottom:6px;}
+.check-input{flex:1;background:var(--surface2);border:var(--border-w);border-radius:var(--btn-r);color:var(--text);font-size:14px;padding:8px 12px;outline:none;user-select:text;-webkit-user-select:text;}
+.check-input:focus{border-color:var(--accent);}
+body.rad .check-input{background:#f0ffe8;border-color:#4cbb17;color:#0d1f0a;font-family:'Nunito',sans-serif;}
+.check-items{display:flex;flex-direction:column;gap:5px;max-height:170px;overflow-y:auto;}
+.check-item{display:flex;align-items:center;gap:9px;background:var(--surface2);border:var(--border-w);border-radius:10px;padding:7px 10px;}
+.check-item.done{opacity:.5;}
+.check-box{width:20px;height:20px;border-radius:5px;border:var(--border-w);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;background:var(--surface);transition:all .15s;}
+.check-box.ticked{background:var(--accent);border-color:var(--accent);}
+body.rad .check-box{border-color:#4cbb17;background:#f0ffe8;}
+body.rad .check-box.ticked{background:#4cbb17;border-color:#2d8a00;}
+.check-text{flex:1;font-size:14px;color:var(--text);word-break:break-word;}
+.check-item.done .check-text{text-decoration:line-through;color:var(--text2);}
+body.rad .check-text{font-family:'Nunito',sans-serif;color:#0d1f0a;}
+.check-del{font-size:15px;color:var(--text2);cursor:pointer;padding:2px 4px;flex-shrink:0;}
+.check-del:hover{color:var(--red);}
+.note-footer-row{display:flex;gap:6px;margin-top:8px;align-items:center;}
+.sync-indicator{font-size:11px;color:var(--text2);flex:1;}
+body.rad .sync-indicator{font-family:'Fredoka One',cursive;font-size:12px;color:#3a6e1a;}
+.sync-indicator.synced{color:var(--accent);}
+body.rad .sync-indicator.synced{color:#4cbb17;}
+
+/* ── REACTIONS ── */
+.reactions-row{display:flex;gap:6px;justify-content:space-around;flex-wrap:wrap;}
+.reaction-btn{flex:1;min-width:40px;background:var(--surface2);border:var(--border-w);border-radius:var(--btn-r);font-size:20px;padding:8px 0;cursor:pointer;transition:transform .14s;text-align:center;line-height:1;}
+.reaction-btn:hover{transform:scale(1.18);}
+.reaction-btn:active{transform:scale(.88);}
+.reaction-btn:disabled{opacity:.3;}
+body.rad .reaction-btn{background:#e8ffe0;border-color:#4cbb17;font-size:24px;box-shadow:3px 3px 0 #4cbb17;}
+body.rad .reaction-btn:hover{transform:scale(1.22) rotate(6deg);}
+body.rad .reaction-btn:active{transform:translate(2px,2px) scale(.9);box-shadow:0 0 0 #4cbb17;}
+.float-reaction{position:fixed;font-size:52px;pointer-events:none;z-index:9999;animation:floatUp 1.9s ease-out forwards;}
+@keyframes floatUp{0%{transform:translateY(0) scale(.4);opacity:1;}55%{transform:translateY(-130px) scale(1.4);opacity:1;}100%{transform:translateY(-210px) scale(1);opacity:0;}}
+
+/* ── MORE FEATURES ── */
+.buzz-desc{font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.5;}
+body.rad .buzz-desc{font-family:'Fredoka One',cursive;font-size:13px;color:#3a6e1a;}
+.buzz-row{display:flex;gap:8px;flex-wrap:wrap;}
+.silly-output{font-size:13px;color:var(--text2);margin-top:8px;min-height:20px;line-height:1.5;font-style:italic;}
+body.rad .silly-output{font-family:'Fredoka One',cursive;font-size:14px;color:#3a6e1a;}
+
+/* ── BUZZ OVERLAY ── */
+.buzz-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:9000;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;}
+.buzz-overlay.show{display:flex;}
+.buzz-card-inner{background:var(--surface);border:var(--border-w);border-radius:var(--card-r);padding:2rem 2.5rem;text-align:center;max-width:300px;width:90%;}
+body.rad .buzz-card-inner{border-color:#ff6600;box-shadow:6px 6px 0 #ff6600;}
+.buzz-icon{font-size:56px;animation:shake .6s ease-in-out infinite;display:block;margin-bottom:.75rem;}
+@keyframes shake{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+.buzz-overlay-title{font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px;}
+body.rad .buzz-overlay-title{font-family:'Bangers',cursive;font-size:32px;color:#ff6600;}
+.buzz-overlay-sub{font-size:14px;color:var(--text2);margin-bottom:1.5rem;}
+body.rad .buzz-overlay-sub{font-family:'Fredoka One',cursive;font-size:16px;color:#3a6e1a;}
+.buzz-overlay-btns{display:flex;gap:1rem;justify-content:center;}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:1.25rem;left:50%;transform:translateX(-50%) translateY(-130px);background:var(--surface2);border:var(--border-w);border-radius:14px;padding:11px 22px;font-size:14px;color:var(--text);transition:transform .28s ease;z-index:10000;white-space:nowrap;max-width:92vw;text-align:center;pointer-events:none;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+body.rad .toast{background:#9b59b6;border-color:#6c3483;color:#fff;font-family:'Fredoka One',cursive;font-size:16px;box-shadow:4px 4px 0 #6c3483;}
+
+footer{text-align:center;font-size:11px;color:var(--text2);padding:.75rem 1rem 0;line-height:1.8;position:relative;z-index:2;}
+body.rad footer{font-family:'Fredoka One',cursive;font-size:13px;color:#3a6e1a;}
+audio{display:none;}
+</style>
+</head>
+<body>
+
+<div class="rad-bg">
+  <div class="rad-stripe"></div>
+  <div class="blob"></div><div class="blob"></div><div class="blob"></div>
+  <div class="blob"></div><div class="blob"></div><div class="blob"></div>
+  <div class="rad-deco">
+    <span class="o" style="top:10%;left:8%;animation-delay:0s">✦</span>
+    <span class="g" style="top:24%;right:7%;animation-delay:1.2s">★</span>
+    <span class="y" style="top:50%;left:4%;animation-delay:2.4s">◆</span>
+    <span class="p" style="top:70%;right:5%;animation-delay:.8s">✦</span>
+    <span class="g" style="top:84%;left:11%;animation-delay:1.8s">★</span>
+    <span class="o" style="top:37%;right:3%;animation-delay:3s">◆</span>
+  </div>
+</div>
+
+<header>
+  <button class="theme-btn" onclick="toggleTheme()">
+    <span id="themeIcon">🎨</span><span id="themeLabel">Rad Mode</span>
+  </button>
+  <div class="company-mark">
+    <svg class="radico-logo" viewBox="0 0 32 32" fill="none">
+      <rect width="32" height="32" rx="7" fill="#ff6600"/>
+      <text x="5" y="22" font-family="Arial Black,sans-serif" font-weight="900" font-size="19" fill="white">R</text>
+      <path d="M21 8 Q28 13 28 16 Q28 19 21 24" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M23 11 Q28 14.5 28 16 Q28 17.5 23 21" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".6"/>
+    </svg>
+    <span class="company-name">Radico Systems</span>
+  </div>
+  <div class="app-title">RADcom</div>
+  <div class="version-badge">Version 2.3</div>
+  <div class="status-bar">
+    <div class="status-dot" id="statusDot"></div>
+    <div class="status-label" id="statusLabel">Not connected</div>
+    <span class="call-timer" id="callTimer">00:00</span>
+    <div class="sig-bars" id="sigBars">
+      <div class="sbar" id="s1"></div><div class="sbar" id="s2"></div><div class="sbar" id="s3"></div>
+    </div>
+  </div>
+  <div class="partner-mood" id="partnerMoodRow">
+    <span>Partner:</span><span id="partnerMoodEmoji"></span><span id="partnerMoodLabel"></span>
+  </div>
+  <div class="dnd-indicator" id="dndIndicator">🚫 Do Not Disturb ON</div>
+</header>
+
+<main>
+
+<!-- ROOM CODE -->
+<div class="card">
+  <span class="card-label">Your room code</span>
+  <div class="room-code-row">
+    <div class="room-display" id="myRoomDisplay">——————</div>
+    <button class="btn btn-ghost" id="copyBtn" onclick="copyCode()"><span id="copyText">⎘ Copy</span></button>
+  </div>
+  <div class="saved-badge" id="savedBadge"><span>✓</span><span>Partner saved</span></div>
+  <span class="card-label" style="margin-top:12px;">Connect to partner</span>
+  <div class="connect-row">
+    <input class="room-input" id="partnerInput" type="text" maxlength="6" placeholder="Enter code" autocomplete="off" autocapitalize="characters"/>
+    <button class="btn btn-orange" onclick="connectToPeer()">Go!</button>
+  </div>
+  <div class="peer-status" id="peerStatus">Share your code — enter theirs to connect</div>
+  <div class="reconnect-row" id="reconnectRow" style="display:none">
+    <button class="btn btn-green" onclick="autoReconnect()">⟳ Reconnect</button>
+    <button class="btn btn-ghost" onclick="clearSaved()">✕ Forget</button>
+  </div>
+</div>
+
+<!-- MOOD -->
+<div class="card">
+  <span class="card-label">Your mood (partner sees this)</span>
+  <div class="mood-row">
+    <button class="mood-btn" data-mood="😊" data-label="All good" onclick="setMood(this)">😊 All good</button>
+    <button class="mood-btn" data-mood="❤️" data-label="Love you" onclick="setMood(this)">❤️ Love you</button>
+    <button class="mood-btn" data-mood="🔥" data-label="Busy" onclick="setMood(this)">🔥 Busy</button>
+    <button class="mood-btn" data-mood="😴" data-label="Sleepy" onclick="setMood(this)">😴 Sleepy</button>
+    <button class="mood-btn" data-mood="🐶" data-label="Dog time" onclick="setMood(this)">🐶 Dog</button>
+  </div>
+</div>
+
+<!-- RADIO SECTION -->
+<div class="radio-section" style="display:none">
+  <div class="radio-swap-bar">
+    <button class="swap-btn active-radio" id="swapBlast" onclick="swapRadio('blast')">📻 BlastBox N8000</button>
+    <button class="swap-btn" id="swapTime" onclick="swapRadio('time')">⏰ Time Blaster</button>
+  </div>
+
+  <div class="radio-wrap">
+
+    <!-- ══════════════════════════════════════════
+         BLASTBOX N8000 SVG
+         Controls:
+           Left knob  → Volume / connects/disconnects
+           Middle knob → Copy room code
+           Right knob  → DND toggle
+           Green btn 1 → Reaction 🫶
+           Green btn 2 → Reaction 🔥❤️
+           Green btn 3 → Reaction 🐶
+           Green btn 4 → Silly saying
+           RED button  → PTT (hold to talk)
+           Nick logo panel → Buzz partner
+    ══════════════════════════════════════════ -->
+    <svg id="radioBlast" class="radio-svg active" viewBox="0 0 360 210" width="100%" style="max-width:380px" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="speakerGrad" cx="50%" cy="40%">
+          <stop offset="0%" stop-color="#1a1a2e"/>
+          <stop offset="100%" stop-color="#0a0a18"/>
+        </radialGradient>
+        <radialGradient id="knobGrad" cx="38%" cy="30%">
+          <stop offset="0%" stop-color="#c97fd4"/>
+          <stop offset="100%" stop-color="#7b3d8a"/>
+        </radialGradient>
+        <radialGradient id="redBtnGrad" cx="38%" cy="30%">
+          <stop offset="0%" stop-color="#ff5555"/>
+          <stop offset="100%" stop-color="#aa0000"/>
+        </radialGradient>
+        <radialGradient id="greenBtnGrad" cx="38%" cy="30%">
+          <stop offset="0%" stop-color="#88ff44"/>
+          <stop offset="100%" stop-color="#2d8a00"/>
+        </radialGradient>
+        <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2a2a42"/>
+          <stop offset="100%" stop-color="#18182e"/>
+        </linearGradient>
+        <linearGradient id="displayGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a3a10"/>
+          <stop offset="100%" stop-color="#0a2006"/>
+        </linearGradient>
+      </defs>
+
+      <!-- BASE BODY -->
+      <rect x="85" y="60" width="190" height="130" rx="8" fill="url(#bodyGrad)" stroke="#3a3a5a" stroke-width="1.5"/>
+      <!-- angled sides -->
+      <polygon points="85,60 65,190 85,190" fill="#1e1e36" stroke="#3a3a5a" stroke-width="1"/>
+      <polygon points="275,60 295,190 275,190" fill="#1e1e36" stroke="#3a3a5a" stroke-width="1"/>
+
+      <!-- LEFT SPEAKER PEDESTAL -->
+      <rect x="10" y="110" width="75" height="70" rx="4" fill="#1a1a32" stroke="#4a3a6a" stroke-width="1.5"/>
+      <!-- Left speaker globe housing (big ribbed dome) -->
+      <ellipse cx="47" cy="120" rx="42" ry="42" fill="#2a2046" stroke="#4a3a6a" stroke-width="2"/>
+      <!-- ribs -->
+      <ellipse cx="47" cy="120" rx="42" ry="42" fill="none" stroke="#3a2d5a" stroke-width="3.5"/>
+      <ellipse cx="47" cy="120" rx="36" ry="36" fill="none" stroke="#3a2d5a" stroke-width="2.5"/>
+      <ellipse cx="47" cy="120" rx="30" ry="30" fill="none" stroke="#3a2d5a" stroke-width="2"/>
+      <ellipse cx="47" cy="120" rx="24" ry="24" fill="none" stroke="#3a2d5a" stroke-width="1.5"/>
+      <!-- speaker mesh -->
+      <circle cx="47" cy="120" r="18" fill="url(#speakerGrad)" stroke="#111" stroke-width="1"/>
+      <circle cx="47" cy="120" r="6" fill="#333" stroke="#222" stroke-width=".5"/>
+
+      <!-- RIGHT SPEAKER PEDESTAL -->
+      <rect x="275" y="110" width="75" height="70" rx="4" fill="#1a1a32" stroke="#4a3a6a" stroke-width="1.5"/>
+      <!-- Right speaker globe -->
+      <ellipse cx="313" cy="120" rx="42" ry="42" fill="#2a2046" stroke="#4a3a6a" stroke-width="2"/>
+      <ellipse cx="313" cy="120" rx="42" ry="42" fill="none" stroke="#3a2d5a" stroke-width="3.5"/>
+      <ellipse cx="313" cy="120" rx="36" ry="36" fill="none" stroke="#3a2d5a" stroke-width="2.5"/>
+      <ellipse cx="313" cy="120" rx="30" ry="30" fill="none" stroke="#3a2d5a" stroke-width="2"/>
+      <ellipse cx="313" cy="120" rx="24" ry="24" fill="none" stroke="#3a2d5a" stroke-width="1.5"/>
+      <circle cx="313" cy="120" r="18" fill="url(#speakerGrad)" stroke="#111" stroke-width="1"/>
+      <circle cx="313" cy="120" r="6" fill="#333" stroke="#222" stroke-width=".5"/>
+
+      <!-- COILED HANDLE between speakers at top -->
+      <!-- left hook green -->
+      <path d="M85,72 Q78,58 88,52 Q98,46 100,56" stroke="#88ff44" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- coil body -->
+      <path d="M100,56 Q106,48 113,56 Q119,64 126,56 Q132,48 139,56 Q145,64 152,56 Q158,48 165,56 Q171,64 178,56 Q184,48 191,56 Q197,64 204,56 Q210,48 217,56 Q223,64 230,56 Q236,48 243,56 Q249,64 256,56 Q262,48 268,56" stroke="#2a2a42" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M100,56 Q106,48 113,56 Q119,64 126,56 Q132,48 139,56 Q145,64 152,56 Q158,48 165,56 Q171,64 178,56 Q184,48 191,56 Q197,64 204,56 Q210,48 217,56 Q223,64 230,56 Q236,48 243,56 Q249,64 256,56 Q262,48 268,56" stroke="#3a3a5c" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- right hook green -->
+      <path d="M268,56 Q278,46 288,52 Q298,58 275,72" stroke="#88ff44" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- green glow dots at hooks -->
+      <circle cx="88" cy="52" r="4" fill="#88ff44" opacity=".8"/>
+      <circle cx="288" cy="52" r="4" fill="#88ff44" opacity=".8"/>
+
+      <!-- FREQUENCY DISPLAY STRIP -->
+      <rect x="92" y="68" width="176" height="22" rx="3" fill="url(#displayGrad)" stroke="#4cbb17" stroke-width="1"/>
+      <!-- FM scale -->
+      <text x="97" y="77" font-family="monospace" font-size="5" fill="#4cbb17" opacity=".9">FM  88  92  96  100  104  108</text>
+      <!-- AM scale -->
+      <text x="97" y="86" font-family="monospace" font-size="5" fill="#4cbb17" opacity=".7">AM  550  810  1000  1500  1600</text>
+      <!-- needle indicator -->
+      <line x1="180" y1="68" x2="180" y2="90" stroke="#ff4444" stroke-width="1.5"/>
+      <polygon points="178,68 182,68 180,65" fill="#ff4444"/>
+
+      <!-- THREE PURPLE KNOBS (top row) -->
+      <!-- Knob 1: left — CONNECT/DISCONNECT -->
+      <g class="rad-knob" onclick="connectToPeer()" title="Connect">
+        <circle cx="135" cy="102" r="10" fill="url(#knobGrad)" stroke="#9b59b6" stroke-width="1.5"/>
+        <circle cx="135" cy="102" r="7" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+        <line x1="135" y1="95" x2="135" y2="99" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="135" y="118" text-anchor="middle" font-family="monospace" font-size="4.5" fill="#88ff44">CONNECT</text>
+      </g>
+      <!-- Knob 2: middle — COPY CODE -->
+      <g class="rad-knob" onclick="copyCode()" title="Copy Code">
+        <circle cx="180" cy="102" r="10" fill="url(#knobGrad)" stroke="#9b59b6" stroke-width="1.5"/>
+        <circle cx="180" cy="102" r="7" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+        <line x1="180" y1="95" x2="180" y2="99" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="180" y="118" text-anchor="middle" font-family="monospace" font-size="4.5" fill="#88ff44">COPY CODE</text>
+      </g>
+      <!-- Knob 3: right — DND -->
+      <g class="rad-knob" onclick="toggleDND()" title="Do Not Disturb">
+        <circle cx="225" cy="102" r="10" fill="url(#knobGrad)" stroke="#9b59b6" stroke-width="1.5"/>
+        <circle cx="225" cy="102" r="7" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+        <line x1="225" y1="95" x2="225" y2="99" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="225" y="118" text-anchor="middle" font-family="monospace" font-size="4.5" fill="#88ff44">DND</text>
+      </g>
+
+      <!-- FOUR GREEN PUSH BUTTONS -->
+      <!-- Green btn 1: 🫶 -->
+      <g class="rad-btn-el" onclick="sendReaction('🫶')">
+        <circle cx="120" cy="145" r="7.5" fill="url(#greenBtnGrad)" stroke="#2d6600" stroke-width="1.5"/>
+        <text x="120" y="163" text-anchor="middle" font-family="monospace" font-size="4" fill="#88ff44">🫶</text>
+      </g>
+      <!-- Green btn 2: 🔥❤️ -->
+      <g class="rad-btn-el" onclick="sendReaction('🔥❤️')">
+        <circle cx="143" cy="145" r="7.5" fill="url(#greenBtnGrad)" stroke="#2d6600" stroke-width="1.5"/>
+        <text x="143" y="163" text-anchor="middle" font-family="monospace" font-size="4" fill="#88ff44">🔥❤️</text>
+      </g>
+      <!-- Green btn 3: 🐶 -->
+      <g class="rad-btn-el" onclick="sendReaction('🐶')">
+        <circle cx="166" cy="145" r="7.5" fill="url(#greenBtnGrad)" stroke="#2d6600" stroke-width="1.5"/>
+        <text x="166" y="163" text-anchor="middle" font-family="monospace" font-size="4" fill="#88ff44">🐶</text>
+      </g>
+      <!-- Green btn 4: silly -->
+      <g class="rad-btn-el" onclick="sillySay()">
+        <circle cx="189" cy="145" r="7.5" fill="url(#greenBtnGrad)" stroke="#2d6600" stroke-width="1.5"/>
+        <text x="189" y="163" text-anchor="middle" font-family="monospace" font-size="4" fill="#88ff44">RAD!</text>
+      </g>
+
+      <!-- BIG RED PTT BUTTON -->
+      <g id="blastPttGroup" class="rad-ptt-el"
+        ontouchstart="startTalk(event)" ontouchend="stopTalk(event)"
+        onmousedown="startTalk(event)" onmouseup="stopTalk(event)" onmouseleave="stopTalk(event)">
+        <circle cx="222" cy="148" r="17" fill="#880000" stroke="#550000" stroke-width="2"/>
+        <circle id="blastRedBtn" cx="222" cy="148" r="14" fill="url(#redBtnGrad)" stroke="#cc0000" stroke-width="1.5"/>
+        <text x="222" y="152" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="6" font-weight="900" fill="white">TALK</text>
+        <text x="222" y="170" text-anchor="middle" font-family="monospace" font-size="4" fill="#ff6666">HOLD TO TALK</text>
+      </g>
+
+      <!-- NICKELODEON LOGO PANEL (Buzz partner) -->
+      <g class="rad-btn-el" onclick="sendBuzz()">
+        <rect x="100" y="178" width="160" height="28" rx="4" fill="#1a0a2e" stroke="#9b59b6" stroke-width="2"/>
+        <!-- rivets -->
+        <circle cx="107" cy="185" r="2" fill="#9b59b6"/><circle cx="107" cy="199" r="2" fill="#9b59b6"/>
+        <circle cx="253" cy="185" r="2" fill="#9b59b6"/><circle cx="253" cy="199" r="2" fill="#9b59b6"/>
+        <circle cx="113" cy="192" r="2" fill="#9b59b6"/><circle cx="247" cy="192" r="2" fill="#9b59b6"/>
+        <!-- lightning bolt shape (Nick logo) -->
+        <polygon points="168,184 178,184 172,192 182,192 160,206 166,196 156,196" fill="#ff6600"/>
+        <!-- text -->
+        <text x="195" y="196" font-family="Arial Black,sans-serif" font-size="8" font-weight="900" font-style="italic" fill="#ff6600">BUZZ!</text>
+        <text x="180" y="204" text-anchor="middle" font-family="monospace" font-size="3.5" fill="#9b59b6">TAP TO BUZZ PARTNER</text>
+      </g>
+    </svg>
+
+    <!-- ══════════════════════════════════════════
+         TIME BLASTER SVG
+         Controls:
+           Green ball joystick (left top) → Copy room code
+           Red mushroom button (right top) → Buzz partner
+           Squiggly wire → decorative / mood selector
+           Left purple knob → Volume (connect)
+           Right purple knob → DND
+           LCD display → shows room code / timer
+           Green toggle switch → connect/disconnect
+           Freq dial arc → signal quality indicator
+           Speaker grille → PTT (hold)
+           Alarm ON/OFF card → notifications
+    ══════════════════════════════════════════ -->
+    <svg id="radioTime" class="radio-svg" viewBox="0 0 340 210" width="100%" style="max-width:360px" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="tBodyGrad" cx="50%" cy="30%">
+          <stop offset="0%" stop-color="#2e2a4a"/>
+          <stop offset="100%" stop-color="#18162e"/>
+        </radialGradient>
+        <radialGradient id="tSpeakerGrad" cx="50%" cy="40%">
+          <stop offset="0%" stop-color="#1a3a0a"/>
+          <stop offset="100%" stop-color="#0a1e04"/>
+        </radialGradient>
+        <radialGradient id="tKnobGrad" cx="38%" cy="30%">
+          <stop offset="0%" stop-color="#e060e8"/>
+          <stop offset="100%" stop-color="#8b2a8f"/>
+        </radialGradient>
+        <radialGradient id="mushGrad" cx="38%" cy="28%">
+          <stop offset="0%" stop-color="#ff7755"/>
+          <stop offset="100%" stop-color="#cc2200"/>
+        </radialGradient>
+        <radialGradient id="ballGrad" cx="38%" cy="28%">
+          <stop offset="0%" stop-color="#66ee44"/>
+          <stop offset="100%" stop-color="#2d8a00"/>
+        </radialGradient>
+        <linearGradient id="tLcdGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8fa888"/>
+          <stop offset="100%" stop-color="#6a8860"/>
+        </linearGradient>
+      </defs>
+
+      <!-- MAIN BODY — rounded rect with ribbed sides -->
+      <rect x="20" y="50" width="300" height="145" rx="28" fill="url(#tBodyGrad)" stroke="#3a3660" stroke-width="2"/>
+      <!-- Ribbed left edge -->
+      <rect x="18" y="62" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="18" y="78" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="18" y="94" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="18" y="110" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="18" y="126" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="18" y="142" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="18" y="158" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <!-- Ribbed right edge -->
+      <rect x="314" y="62" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="314" y="78" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="314" y="94" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="314" y="110" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="314" y="126" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="314" y="142" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+      <rect x="314" y="158" width="8" height="12" rx="2" fill="#1e1c38" stroke="#3a3660" stroke-width=".8"/>
+
+      <!-- LEFT SPEAKER CIRCLE with Nick splat grille -->
+      <circle cx="72" cy="135" r="46" fill="#2e2a4a" stroke="#e060e8" stroke-width="2.5"/>
+      <!-- gear/teeth ring -->
+      <circle cx="72" cy="135" r="44" fill="none" stroke="#1e1c38" stroke-width="4" stroke-dasharray="8,4"/>
+      <!-- green grille circle -->
+      <circle cx="72" cy="135" r="36" fill="url(#tSpeakerGrad)" stroke="#4cbb17" stroke-width="2"/>
+      <!-- speaker dot pattern -->
+      <circle cx="72" cy="135" r="34" fill="none" stroke="#2d6600" stroke-width=".5" stroke-dasharray="3,3"/>
+      <circle cx="72" cy="135" r="28" fill="none" stroke="#2d6600" stroke-width=".5" stroke-dasharray="3,3"/>
+      <!-- Nick splat shape as speaker logo -->
+      <polygon points="72,120 80,125 85,133 80,142 72,147 64,142 59,133 64,125" fill="#ff6600" opacity=".85"/>
+      <text x="72" y="138" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="6" font-weight="900" font-style="italic" fill="white">NICK</text>
+      <!-- PTT label -->
+      <text x="72" y="183" text-anchor="middle" font-family="monospace" font-size="4.5" fill="#e060e8">HOLD TO TALK</text>
+      <!-- PTT hit area over speaker -->
+      <circle id="timePttCircle" cx="72" cy="135" r="36" fill="transparent" style="cursor:pointer"
+        ontouchstart="startTalk(event)" ontouchend="stopTalk(event)"
+        onmousedown="startTalk(event)" onmouseup="stopTalk(event)" onmouseleave="stopTalk(event)"/>
+
+      <!-- GREEN BALL JOYSTICK (top left) — COPY CODE -->
+      <g class="rad-btn-el" onclick="copyCode()">
+        <!-- stick -->
+        <rect x="55" y="28" width="5" height="22" rx="2.5" fill="#4a4070" stroke="#3a3660" stroke-width=".8"/>
+        <!-- ball -->
+        <circle cx="57" cy="26" r="9" fill="url(#ballGrad)" stroke="#2d8a00" stroke-width="1.5"/>
+        <circle cx="54" cy="23" r="3" fill="rgba(255,255,255,.3)"/>
+        <text x="57" y="46" text-anchor="middle" font-family="monospace" font-size="3.8" fill="#88ff44">COPY</text>
+      </g>
+
+      <!-- SQUIGGLY GREEN WIRE ANTENNA (decorative + mood indicator) -->
+      <path d="M80,38 Q90,20 100,38 Q110,55 120,38 Q130,22 140,38 Q150,54 155,42" stroke="#88ff44" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <text x="118" y="20" text-anchor="middle" font-family="monospace" font-size="4" fill="#88ff44">~MOOD~</text>
+
+      <!-- RED MUSHROOM BUTTON (top right) — BUZZ PARTNER -->
+      <g class="rad-btn-el" onclick="sendBuzz()">
+        <!-- stem -->
+        <rect x="271" y="35" width="7" height="18" rx="3" fill="#4a4070" stroke="#3a3660" stroke-width=".8"/>
+        <!-- mushroom cap -->
+        <ellipse cx="274" cy="34" rx="16" ry="11" fill="url(#mushGrad)" stroke="#aa2200" stroke-width="2"/>
+        <ellipse cx="274" cy="34" rx="12" ry="7" fill="none" stroke="rgba(255,200,180,.3)" stroke-width="1.5"/>
+        <circle cx="268" cy="30" r="2.5" fill="rgba(255,255,255,.3)"/>
+        <text x="274" y="58" text-anchor="middle" font-family="monospace" font-size="3.8" fill="#ff6644">BUZZ</text>
+      </g>
+
+      <!-- LCD DISPLAY — shows room code -->
+      <rect x="148" y="68" width="82" height="32" rx="4" fill="url(#tLcdGrad)" stroke="#e060e8" stroke-width="2"/>
+      <rect x="151" y="71" width="76" height="14" rx="2" fill="#4a6640" stroke="none"/>
+      <text id="timeLcdTop" x="189" y="81" text-anchor="middle" font-family="'Share Tech Mono',monospace" font-size="7" fill="#1a2e10">——————</text>
+      <rect x="151" y="87" width="76" height="10" rx="2" fill="#3e5a38"/>
+      <text id="timeLcdBot" x="189" y="95" text-anchor="middle" font-family="monospace" font-size="6" fill="#2a3e20">ALARM</text>
+
+      <!-- LEFT PINK/PURPLE KNOB — CONNECT -->
+      <g class="rad-knob" onclick="connectToPeer()">
+        <circle cx="168" cy="120" r="12" fill="#3a2a42" stroke="#e060e8" stroke-width="1.5"/>
+        <circle cx="168" cy="120" r="9" fill="url(#tKnobGrad)" stroke="#c040c8" stroke-width="1"/>
+        <line x1="168" y1="113" x2="168" y2="117" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="168" y="138" text-anchor="middle" font-family="monospace" font-size="4" fill="#e060e8">VOL/CONNECT</text>
+      </g>
+
+      <!-- RIGHT PINK/PURPLE KNOB — DND -->
+      <g class="rad-knob" onclick="toggleDND()">
+        <circle cx="210" cy="120" r="12" fill="#3a2a42" stroke="#e060e8" stroke-width="1.5"/>
+        <circle cx="210" cy="120" r="9" fill="url(#tKnobGrad)" stroke="#c040c8" stroke-width="1"/>
+        <line x1="210" y1="113" x2="210" y2="117" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="210" y="138" text-anchor="middle" font-family="monospace" font-size="4" fill="#e060e8">DND/MUTE</text>
+      </g>
+
+      <!-- TOGGLE SWITCH PANEL — reactions -->
+      <rect x="148" y="143" width="82" height="46" rx="5" fill="#ff69b4" stroke="#e060e8" stroke-width="1.5"/>
+      <!-- toggle labels -->
+      <text x="189" y="153" text-anchor="middle" font-family="monospace" font-size="4" fill="#1a0030" font-weight="bold">QUICK REACT</text>
+      <!-- small toggle switches as reaction btns -->
+      <g class="rad-btn-el" onclick="sendReaction('🫶')">
+        <rect x="153" y="157" width="16" height="8" rx="4" fill="#4a3060"/><rect x="153" y="157" width="8" height="8" rx="4" fill="#88ff44"/>
+        <text x="161" y="174" text-anchor="middle" font-family="monospace" font-size="4" fill="#ffe000">🫶</text>
+      </g>
+      <g class="rad-btn-el" onclick="sendReaction('🔥❤️')">
+        <rect x="173" y="157" width="16" height="8" rx="4" fill="#4a3060"/><rect x="173" y="157" width="8" height="8" rx="4" fill="#88ff44"/>
+        <text x="181" y="174" text-anchor="middle" font-family="monospace" font-size="4" fill="#ffe000">🔥❤️</text>
+      </g>
+      <g class="rad-btn-el" onclick="sendReaction('🐶')">
+        <rect x="193" y="157" width="16" height="8" rx="4" fill="#4a3060"/><rect x="193" y="157" width="8" height="8" rx="4" fill="#88ff44"/>
+        <text x="201" y="174" text-anchor="middle" font-family="monospace" font-size="4" fill="#ffe000">🐶</text>
+      </g>
+      <g class="rad-btn-el" onclick="sillySay()">
+        <rect x="153" y="179" width="55" height="8" rx="4" fill="#ff6600" stroke="#cc4400" stroke-width=".8"/>
+        <text x="180" y="186" text-anchor="middle" font-family="monospace" font-size="4.5" fill="white" font-weight="bold">SAY SOMETHING RAD!</text>
+      </g>
+
+      <!-- FREQ DIAL ARC (right side) — signal quality visual -->
+      <circle cx="285" cy="130" r="34" fill="#1e1c38" stroke="#e060e8" stroke-width="2"/>
+      <circle cx="285" cy="130" r="28" fill="#16142c"/>
+      <!-- arc scale -->
+      <text x="262" y="108" font-family="monospace" font-size="5" fill="#88ff44">88</text>
+      <text x="292" y="104" font-family="monospace" font-size="5" fill="#88ff44">96</text>
+      <text x="308" y="120" font-family="monospace" font-size="5" fill="#88ff44">104</text>
+      <!-- needle -->
+      <line id="freqNeedle" x1="285" y1="130" x2="275" y2="108" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="285" cy="130" r="4" fill="#e060e8"/>
+      <text x="285" y="155" text-anchor="middle" font-family="monospace" font-size="4" fill="#e060e8">SIGNAL</text>
+    </svg>
+
+  </div><!-- end radio-wrap -->
+
+  <div class="vol-meter" id="volMeter">
+    <div class="vol-bar" id="vb1" style="height:4px"></div>
+    <div class="vol-bar" id="vb2" style="height:8px"></div>
+    <div class="vol-bar" id="vb3" style="height:14px"></div>
+    <div class="vol-bar" id="vb4" style="height:8px"></div>
+    <div class="vol-bar" id="vb5" style="height:4px"></div>
+  </div>
+  <div class="ptt-hint" id="pttHint">Connect first, then hold the PTT button to talk</div>
+</div><!-- end radio-section -->
+
+<!-- SHARED NOTEPAD -->
+<div class="card">
+  <span class="card-label">Shared notepad</span>
+  <div class="notepad-tabs">
+    <button class="ntab active" id="tabFree" onclick="switchTab('free')">📝 Notes</button>
+    <button class="ntab" id="tabCheck" onclick="switchTab('check')">✅ Checklist</button>
+  </div>
+  <div id="paneFree">
+    <textarea class="note-freeform" id="noteText" placeholder="Type a note… your partner sees it live." rows="4"></textarea>
+  </div>
+  <div id="paneCheck" style="display:none">
+    <div class="check-add-row">
+      <input class="check-input" id="checkInput" type="text" placeholder="Add item…"/>
+      <button class="btn btn-green" onclick="addCheckItem()">+ Add</button>
+    </div>
+    <div class="check-items" id="checkItems"></div>
+  </div>
+  <div class="note-footer-row">
+    <span class="sync-indicator" id="syncIndicator">Not synced — connect to share</span>
+    <button class="btn btn-ghost" onclick="clearNotes()" style="font-size:11px;padding:5px 10px;">🗑 Clear</button>
+  </div>
+</div>
+
+<!-- REACTIONS -->
+<div class="card">
+  <span class="card-label">Quick reactions</span>
+  <div class="reactions-row">
+    <button class="reaction-btn" id="rb0" disabled onclick="sendReaction('🫶')">🫶</button>
+    <button class="reaction-btn" id="rb1" disabled onclick="sendReaction('🔥❤️')">🔥❤️</button>
+    <button class="reaction-btn" id="rb2" disabled onclick="sendReaction('🐶')">🐶</button>
+    <button class="reaction-btn" id="rb3" disabled onclick="sendReaction('😂')">😂</button>
+    <button class="reaction-btn" id="rb4" disabled onclick="sendReaction('🎉')">🎉</button>
+    <button class="reaction-btn" id="rb5" disabled onclick="sendReaction('⏰')">⏰</button>
+    <button class="reaction-btn" id="rb6" disabled onclick="sendReaction('👍')">👍</button>
+  </div>
+</div>
+
+<!-- MORE -->
+<div class="card">
+  <span class="card-label">More features</span>
+  <p class="buzz-desc">Buzz sends an alert even when the app is in the background. DND silences incoming alerts.</p>
+  <div class="buzz-row">
+    <button class="btn btn-yellow" id="buzzBtn" disabled onclick="sendBuzz()">📳 Buzz!</button>
+    <button class="btn btn-red" id="dndBtn" onclick="toggleDND()">🚫 DND Off</button>
+    <button class="btn btn-purple" id="notifBtn" onclick="requestNotifPermission()">🔔 Alerts</button>
+  </div>
+  <div style="margin-top:8px">
+    <button class="btn btn-ghost" onclick="sillySay()" style="width:100%">🤪 Say Something Rad</button>
+    <div class="silly-output" id="sillyOutput"></div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Open on both phones · Share room codes to connect<br>
+  &copy; 2025 Radico Systems · RADcom v2.3
+</footer>
+
+<div class="buzz-overlay" id="buzzOverlay">
+  <div class="buzz-card-inner">
+    <span class="buzz-icon">📳</span>
+    <div class="buzz-overlay-title">Hey! Come Talk!</div>
+    <div class="buzz-overlay-sub" id="buzzOverlaySub">Your partner wants to connect</div>
+    <div class="buzz-overlay-btns">
+      <button class="btn btn-green" onclick="dismissBuzz(true)">✓ Connect Now</button>
+      <button class="btn btn-ghost" onclick="dismissBuzz(false)">Later</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<audio id="remoteAudio" autoplay playsinline></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js"></script>
+<script>
+// ══ $ MUST BE FIRST ══
+const $=id=>document.getElementById(id);
+
+// ══ STATE ══
+let peer=null,conn=null,mediaConn=null,localStream=null,audioCtx=null,analyser=null;
+let volInterval=null,timerInterval=null,qualityInterval=null,noteDebounce=null;
+let myPeerId=null,isTalking=false,connectedAt=null,isDND=false,myMood=null;
+let noteTab='free', checkList=[];
+
+// ══ THEME ══
+let isRad = localStorage.getItem('radcom-theme')==='rad';
+const applyTheme=()=>{
+  document.body.classList.toggle('rad',isRad);
+  $('themeIcon').textContent=isRad?'🌑':'🎨';
+  $('themeLabel').textContent=isRad?'Dark Mode':'Rad Mode';
+  // Show radio section only in Rad Mode
+  const rs=document.querySelector('.radio-section');
+  if(rs) rs.style.display=isRad?'flex':'none';
+};
+applyTheme();
+function toggleTheme(){isRad=!isRad;localStorage.setItem('radcom-theme',isRad?'rad':'dark');applyTheme();showToast(isRad?'🟠 Rad Mode — TOTALLY RADICAL!':'Dark mode on.');}
+
+// ══ RADIO SWAP ══
+let currentRadio = localStorage.getItem('radcom-radio')||'blast';
+function swapRadio(r){
+  currentRadio=r; localStorage.setItem('radcom-radio',r);
+  $('radioBlast').classList.toggle('active',r==='blast');
+  $('radioTime').classList.toggle('active',r==='time');
+  $('swapBlast').classList.toggle('active-radio',r==='blast');
+  $('swapTime').classList.toggle('active-radio',r==='time');
+  showToast(r==='blast'?'📻 BlastBox N8000 loaded!':'⏰ Time Blaster loaded!');
+}
+swapRadio(currentRadio);
+// ══ CACHED ELEMENTS ══
+const statusDot=$('statusDot'),statusLabel=$('statusLabel'),myRoomDisp=$('myRoomDisplay');
+const partnerInp=$('partnerInput'),peerStatus=$('peerStatus');
+const pttHint=$('pttHint'),volMeter=$('volMeter'),toast=$('toast');
+const remoteAudio=$('remoteAudio'),callTimer=$('callTimer'),sigBars=$('sigBars');
+const savedBadge=$('savedBadge'),reconnRow=$('reconnectRow');
+const buzzOverlay=$('buzzOverlay'),buzzBtn=$('buzzBtn');
+const partnerMoodRow=$('partnerMoodRow'),partnerMoodEmoji=$('partnerMoodEmoji'),partnerMoodLabel=$('partnerMoodLabel');
+const dndIndicator=$('dndIndicator');
+
+// ══ PERSIST ══
+function savePartnerCode(c){localStorage.setItem('radcom-partner',c);showSavedBadge();}
+function loadPartnerCode(){return localStorage.getItem('radcom-partner')||'';}
+function clearSaved(){localStorage.removeItem('radcom-partner');savedBadge.classList.remove('show');reconnRow.style.display='none';partnerInp.value='';showToast('Partner forgotten.');}
+function showSavedBadge(){savedBadge.classList.add('show');reconnRow.style.display='flex';}
+const savedCode=loadPartnerCode();
+if(savedCode){partnerInp.value=savedCode;showSavedBadge();}
+function autoReconnect(){const c=loadPartnerCode();if(c){partnerInp.value=c;connectToPeer();}}
+
+// ══ BEEPS ══
+function beep(f,d,v=0.18,t='sine'){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+d);o.start();o.stop(c.currentTime+d);setTimeout(()=>c.close(),(d*1000)+200);}catch(e){}}
+const playConnected=()=>{beep(880,.12);setTimeout(()=>beep(1100,.15),130);setTimeout(()=>beep(1320,.18),280);};
+const playDisconnected=()=>{beep(440,.15);setTimeout(()=>beep(330,.2),150);};
+const playReaction=()=>beep(660,.08,.12,'triangle');
+const playBuzz=()=>{for(let i=0;i<3;i++)setTimeout(()=>beep(200,.12,.25,'square'),i*180);};
+const playNoteSync=()=>beep(880,.06,.08,'sine');
+
+// ══ UTILS ══
+function setStatus(s,l){statusDot.className='status-dot '+s;statusLabel.textContent=l;}
+let toastTmr=null;
+function showToast(msg,dur=2600){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTmr);toastTmr=setTimeout(()=>toast.classList.remove('show'),dur);}
+function generateCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:6},()=>c[Math.floor(Math.random()*c.length)]).join('');}
+function copyCode(){
+  if(!myPeerId)return;
+  const ok=()=>{showToast('Room code copied!');};
+  if(navigator.clipboard)navigator.clipboard.writeText(myPeerId).then(ok).catch(()=>{legacyCopy();ok();});
+  else{legacyCopy();ok();}
+  $('copyText').textContent='✓ Copied';setTimeout(()=>$('copyText').textContent='⎘ Copy',2000);
+}
+function legacyCopy(){const el=document.createElement('textarea');el.value=myPeerId;el.style.cssText='position:fixed;opacity:0';document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el);}
+
+// ══ LCD UPDATE ══
+function updateLcd(){
+  const top=$('timeLcdTop'); const bot=$('timeLcdBot');
+  if(!top)return;
+  if(myPeerId) top.textContent=myPeerId;
+  if(connectedAt){
+    const s=Math.floor((Date.now()-connectedAt)/1000);
+    bot.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  } else { bot.textContent='READY'; }
+}
+
+// ══ FREQ NEEDLE (signal quality visual on Time Blaster) ══
+function animateNeedle(quality){
+  const needle=$('freqNeedle');if(!needle)return;
+  // quality 0-3, sweeps from 275,108 (low) to 295,108 (high)
+  const angles=[-55,-35,-15,5]; // degrees from vertical
+  const rad=(angles[quality]||angles[0])*Math.PI/180;
+  const len=22;
+  const x2=285+len*Math.sin(rad);
+  const y2=130-len*Math.cos(rad);
+  needle.setAttribute('x2',x2.toFixed(1));
+  needle.setAttribute('y2',y2.toFixed(1));
+}
+
+// ══ TIMER ══
+function startTimer(){
+  connectedAt=Date.now();callTimer.classList.add('show');
+  timerInterval=setInterval(()=>{
+    const s=Math.floor((Date.now()-connectedAt)/1000);
+    callTimer.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    updateLcd();
+  },1000);
+  updateLcd();
+}
+function stopTimer(){clearInterval(timerInterval);callTimer.classList.remove('show');connectedAt=null;updateLcd();}
+
+// ══ SIGNAL ══
+function startQuality(){
+  qualityInterval=setInterval(()=>{
+    if(!conn||!conn.open){stopQuality();return;}
+    const r=Math.random();const lvl=r>.12?3:r>.05?2:1;
+    setQuality(lvl); animateNeedle(lvl);
+  },3500);
+  setQuality(3); animateNeedle(3);
+}
+function stopQuality(){clearInterval(qualityInterval);setQuality(0);animateNeedle(0);}
+function setQuality(l){const cls=['','poor','ok','good'];sigBars.className='sig-bars '+(l?cls[l]:'');[$('s1'),$('s2'),$('s3')].forEach((el,i)=>el.classList.toggle('on',i<l));}
+
+// ══ DND ══
+function toggleDND(){
+  isDND=!isDND;
+  $('dndBtn').textContent=isDND?'🚫 DND On':'🚫 DND Off';
+  dndIndicator.classList.toggle('show',isDND);
+  showToast(isDND?'🚫 Do Not Disturb ON':'DND off — buzzes allowed');
+  if(conn&&conn.open)conn.send({type:'dnd',active:isDND});
+}
+
+// ══ MOOD ══
+function setMood(btn){
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  myMood={emoji:btn.dataset.mood,label:btn.dataset.label};
+  if(conn&&conn.open)conn.send({type:'mood',...myMood});
+}
+function showPartnerMood(emoji,label){partnerMoodEmoji.textContent=emoji;partnerMoodLabel.textContent=label;partnerMoodRow.classList.add('show');}
+
+// ══ NOTIFICATIONS ══
+async function requestNotifPermission(){
+  if(!('Notification'in window)){showToast('Notifications not supported here.');return;}
+  const p=await Notification.requestPermission();
+  if(p==='granted'){showToast('🔔 Notifications enabled!');$('notifBtn').textContent='🔔 On';$('notifBtn').disabled=true;}
+  else showToast('Permission denied — check browser settings.');
+}
+function receiveBuzz(fromId){
+  if(isDND){showToast('🚫 Buzz blocked (DND is on)');return;}
+  playBuzz();
+  $('buzzOverlaySub').textContent=`From ${fromId} — tap to connect!`;
+  buzzOverlay.classList.add('show');
+  if('Notification'in window&&Notification.permission==='granted'){
+    new Notification('📳 RADcom — Hey!',{body:'Your partner wants to talk!',requireInteraction:true});
+  }
+  if('vibrate'in navigator)navigator.vibrate([300,100,300,100,300]);
+}
+function sendBuzz(){if(!conn||!conn.open){showToast('Not connected!');return;}conn.send({type:'buzz',from:myPeerId});playBuzz();showToast('📳 Buzz sent!');}
+function dismissBuzz(reconnect){buzzOverlay.classList.remove('show');if(reconnect){const s=loadPartnerCode();if(s&&(!conn||!conn.open)){partnerInp.value=s;connectToPeer();}}}
+
+// ══ SILLY ══
+const sillyLines=["You're so RAD you make orange jealous! 🟠","Double Dare says you're the champion! 🏆","You're slimier than Nickelodeon's biggest dump! 💚","Are You Afraid of the Dark? Because your love lights up the room! 🕯️","Clarissa would explain it all: you're awesome! 📺","Ren & Stimpy agree — you're the goodest companion! 🐱","SpongeBob called. He wants his radness back. 🧽","You're the secret slime action figure I always wanted! 🎁","If love were a Gak, yours would be the squishiest! 🫳","ZOINKS! You're totally tubular! 🛹","You had me at 'NICKELODEON'! 📯","Alert: dangerously high levels of awesomeness detected! ⚠️","You're like a fresh Fruit by the Foot — endlessly sweet! 🍓","Your partner is the slimiest (in the best way)! 💚","You two are the Double Dare team no one can beat! 🏆"];
+function sillySay(){
+  const line=sillyLines[Math.floor(Math.random()*sillyLines.length)];
+  $('sillyOutput').textContent=line;
+  if(conn&&conn.open)conn.send({type:'silly',line});
+  beep(660,.05,.1,'triangle');setTimeout(()=>beep(880,.05,.1,'triangle'),80);
+}
+
+// ══ NOTEPAD ══
+function switchTab(t){
+  noteTab=t;
+  $('tabFree').classList.toggle('active',t==='free');
+  $('tabCheck').classList.toggle('active',t==='check');
+  $('paneFree').style.display=t==='free'?'':'none';
+  $('paneCheck').style.display=t==='check'?'':'none';
+}
+$('noteText').addEventListener('input',()=>{
+  localStorage.setItem('radcom-note',$('noteText').value);
+  clearTimeout(noteDebounce);
+  noteDebounce=setTimeout(()=>{
+    if(conn&&conn.open){conn.send({type:'note',text:$('noteText').value});setSyncIndicator('synced','✓ Synced');playNoteSync();}
+  },600);
+});
+function setSyncIndicator(cls,msg){const el=$('syncIndicator');el.className='sync-indicator '+cls;el.textContent=msg;}
+function receiveNote(text){$('noteText').value=text;localStorage.setItem('radcom-note',text);setSyncIndicator('synced','✓ Partner updated notes');playNoteSync();}
+function addCheckItem(textOverride){
+  const inp=$('checkInput');const text=(textOverride||inp.value).trim();if(!text)return;
+  const item={id:Date.now().toString(),text,done:false};checkList.push(item);inp.value='';
+  renderChecklist();saveChecklist();
+  if(!textOverride&&conn&&conn.open){conn.send({type:'checklist',list:checkList});setSyncIndicator('synced','✓ Synced');}
+}
+$('checkInput').addEventListener('keydown',e=>{if(e.key==='Enter')addCheckItem();});
+function toggleCheck(id){const item=checkList.find(i=>i.id===id);if(item)item.done=!item.done;renderChecklist();saveChecklist();if(conn&&conn.open){conn.send({type:'checklist',list:checkList});setSyncIndicator('synced','✓ Synced');}}
+function deleteCheck(id){checkList=checkList.filter(i=>i.id!==id);renderChecklist();saveChecklist();if(conn&&conn.open){conn.send({type:'checklist',list:checkList});setSyncIndicator('synced','✓ Synced');}}
+function renderChecklist(){
+  const el=$('checkItems');el.innerHTML='';
+  checkList.forEach(item=>{
+    const row=document.createElement('div');row.className='check-item'+(item.done?' done':'');
+    row.innerHTML=`<div class="check-box${item.done?' ticked':''}" onclick="toggleCheck('${item.id}')">${item.done?'✓':''}</div><span class="check-text">${item.text.replace(/</g,'&lt;')}</span><span class="check-del" onclick="deleteCheck('${item.id}')">✕</span>`;
+    el.appendChild(row);
+  });
+}
+function saveChecklist(){localStorage.setItem('radcom-checklist',JSON.stringify(checkList));}
+function loadChecklist(){try{checkList=JSON.parse(localStorage.getItem('radcom-checklist'))||[];}catch{checkList=[];}renderChecklist();}
+function clearNotes(){$('noteText').value='';localStorage.setItem('radcom-note','');checkList=[];saveChecklist();renderChecklist();if(conn&&conn.open){conn.send({type:'note',text:''});conn.send({type:'checklist',list:[]});}showToast('Notes cleared!');}
+const savedNote=localStorage.getItem('radcom-note');if(savedNote)$('noteText').value=savedNote;
+loadChecklist();
+
+// ══ REACTIONS ══
+const reactionBtns=[0,1,2,3,4,5,6].map(i=>$('rb'+i));
+function setReactionsEnabled(en){reactionBtns.forEach(b=>b.disabled=!en);}
+function sendReaction(emoji){if(conn&&conn.open)conn.send({type:'reaction',emoji});showFloatingReaction(emoji,true);playReaction();}
+function showFloatingReaction(emoji,isMine){
+  const el=document.createElement('div');el.className='float-reaction';el.textContent=emoji;
+  el.style.left=(isMine?25+Math.random()*20:52+Math.random()*18)+'%';el.style.bottom='22%';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),1950);
+}
+
+// ══ PEER ══
+function init(){
+  let myCode=localStorage.getItem('radcom-my-code');
+  if(!myCode){myCode=generateCode();localStorage.setItem('radcom-my-code',myCode);}
+  myPeerId=myCode;myRoomDisp.textContent=myCode;updateLcd();
+  setStatus('busy','Connecting to server…');
+  peer=new Peer(myCode,{host:'0.peerjs.com',port:443,path:'/',secure:true,debug:0,
+    config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]}});
+  peer.on('open',id=>{
+    myPeerId=id;myRoomDisp.textContent=id;updateLcd();
+    setStatus('','Ready — share your code');showToast('📻 RADcom ready!');
+    const s=loadPartnerCode();if(s)setTimeout(()=>{if(!conn||!conn.open){partnerInp.value=s;connectToPeer();}},800);
+  });
+  peer.on('error',err=>{
+    if(err.type==='unavailable-id'){localStorage.removeItem('radcom-my-code');peer.destroy();init();return;}
+    setStatus('error','Server error');showToast('Error: '+err.type);
+  });
+  peer.on('disconnected',()=>{setStatus('error','Disconnected');peer.reconnect();});
+  peer.on('connection',inConn=>handleDataConn(inConn));
+  peer.on('call',call=>{mediaConn=call;navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(stream=>{localStream=stream;muteLocal(true);call.answer(stream);call.on('stream',remote=>{remoteAudio.srcObject=remote;});});});
+}
+
+function handleDataConn(dc){
+  conn=dc;
+  dc.on('open',()=>{
+    setStatus('connected','Connected!');
+    peerStatus.textContent='✓ Partner connected';peerStatus.className='peer-status active';
+    buzzBtn.disabled=false;setReactionsEnabled(true);
+    pttHint.textContent='Hold the red/speaker button to talk';
+    playConnected();startTimer();startQuality();
+    const pid=dc.peer;if(pid)savePartnerCode(pid);
+    showToast(isRad?'🟢 TOTALLY CONNECTED, DUDE!':'Connected to partner!');
+    setSyncIndicator('','Notes will sync automatically');
+    if($('noteText').value)conn.send({type:'note',text:$('noteText').value});
+    if(checkList.length)conn.send({type:'checklist',list:checkList});
+    if(myMood)conn.send({type:'mood',...myMood});
+    conn.send({type:'dnd',active:isDND});
+  });
+  dc.on('data',data=>{
+    if(data.type==='talking') pttHint.textContent=data.active?'🔊 Partner is talking…':'Hold the red/speaker button to talk';
+    if(data.type==='reaction'){showFloatingReaction(data.emoji,false);playReaction();showToast('Partner sent '+data.emoji);}
+    if(data.type==='buzz') receiveBuzz(data.from||'Partner');
+    if(data.type==='note') receiveNote(data.text);
+    if(data.type==='checklist'){checkList=data.list;renderChecklist();saveChecklist();setSyncIndicator('synced','✓ Partner updated list');playNoteSync();}
+    if(data.type==='mood') showPartnerMood(data.emoji,data.label);
+    if(data.type==='dnd') showToast(data.active?'Partner turned on DND':'Partner\'s DND is off');
+    if(data.type==='silly') showToast('Partner says: '+data.line,4000);
+  });
+  dc.on('close',()=>{
+    setStatus('','Partner disconnected');
+    peerStatus.textContent='Partner disconnected — tap Reconnect';peerStatus.className='peer-status';
+    buzzBtn.disabled=true;setReactionsEnabled(false);
+    pttHint.textContent='Connect first, then hold the PTT button to talk';
+    conn=null;mediaConn=null;playDisconnected();stopTimer();stopQuality();
+    showToast('Partner disconnected.');setSyncIndicator('','Not synced — connect to share');
+    partnerMoodRow.classList.remove('show');
+    if(loadPartnerCode())reconnRow.style.display='flex';
+  });
+}
+
+function connectToPeer(){
+  const pid=partnerInp.value.trim().toUpperCase();
+  if(!pid||pid.length<4){showToast('Enter your partner\'s room code!');return;}
+  if(!peer||peer.destroyed){showToast('Not ready yet.');return;}
+  if(conn&&conn.open){showToast('Already connected!');return;}
+  peerStatus.textContent='Connecting…';setStatus('busy','Connecting…');
+  const dc=peer.connect(pid,{reliable:true});handleDataConn(dc);
+  dc.on('error',()=>{showToast('Could not reach that code.');setStatus('','Ready — share your code');peerStatus.textContent='Failed — check the code.';});
+  navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(stream=>{
+    localStream=stream;muteLocal(true);
+    const call=peer.call(pid,stream);call.on('stream',remote=>{remoteAudio.srcObject=remote;});mediaConn=call;
+  }).catch(()=>showToast('Mic permission denied!'));
+}
+function muteLocal(m){if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!m);}
+
+// ══ PTT ══
+function startTalk(e){
+  e.preventDefault();
+  if(isTalking)return;
+  // Check if connected - PTT requires connection
+  const pttDisabled = !conn||!conn.open;
+  if(pttDisabled){showToast('Connect first to talk!');return;}
+  isTalking=true;muteLocal(false);
+  $('blastRedBtn').style.filter='brightness(0.7)';
+  $('timePttCircle').style.filter='brightness(0.7)';
+  pttHint.textContent='🎙 Transmitting…';
+  if(conn&&conn.open)conn.send({type:'talking',active:true});
+  startVolMeter();
+}
+function stopTalk(e){
+  if(e)e.preventDefault();if(!isTalking)return;
+  isTalking=false;muteLocal(true);
+  $('blastRedBtn').style.filter='';
+  $('timePttCircle').style.filter='';
+  pttHint.textContent='Hold the red/speaker button to talk';
+  if(conn&&conn.open)conn.send({type:'talking',active:false});
+  stopVolMeter();
+}
+function startVolMeter(){
+  if(!localStream)return;
+  try{
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    analyser=audioCtx.createAnalyser();analyser.fftSize=256;
+    audioCtx.createMediaStreamSource(localStream).connect(analyser);
+    volMeter.classList.add('active');
+    const bars=['vb1','vb2','vb3','vb4','vb5'].map(id=>$(id));
+    const data=new Uint8Array(analyser.frequencyBinCount);
+    volInterval=setInterval(()=>{
+      analyser.getByteFrequencyData(data);
+      const s=data.slice(0,10).reduce((a,b)=>a+b,0)/10/255;
+      [s*18+Math.random()*7,s*28+Math.random()*11,s*22+Math.random()*9,s*25+Math.random()*9,s*16+Math.random()*7]
+        .map(h=>Math.max(3,h)).forEach((h,i)=>bars[i].style.height=h+'px');
+    },80);
+  }catch(err){}
+}
+function stopVolMeter(){clearInterval(volInterval);volMeter.classList.remove('active');if(audioCtx){audioCtx.close();audioCtx=null;}}
+
+// ══ MISC ══
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&isTalking)stopTalk(null);});
+if('wakeLock'in navigator)navigator.wakeLock.request('screen').catch(()=>{});
+partnerInp.addEventListener('input',e=>e.target.value=e.target.value.toUpperCase());
+partnerInp.addEventListener('keydown',e=>{if(e.key==='Enter')connectToPeer();});
+if('Notification'in window&&Notification.permission==='granted'){$('notifBtn').textContent='🔔 On';$('notifBtn').disabled=true;}
+
+init();
+</script>
+</body>
+</html>
